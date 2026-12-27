@@ -1,0 +1,27 @@
+{
+  "validator": {
+    "name": "Swagger Validator (swagger-validator-v2, swagger-parser)",
+    "image": "swaggerapi/swagger-validator-v2:v2.1.9",
+    "endpoint": "POST /validator/debug",
+    "options": "defaults"
+  },
+  "validated_on": "2026-12-26T21:16:18+01:00",
+  "files": {
+    "hotel-booking-openapi.json": {
+      "messages": [],
+      "schemaValidationMessages": []
+    },
+    "hotel-booking-openapi.yaml": {
+      "messages": [],
+      "schemaValidationMessages": []
+    },
+    "hotel-booking-swagger.json": {
+      "messages": [],
+      "schemaValidationMessages": []
+    },
+    "hotel-booking-swagger.yaml": {
+      "messages": [],
+      "schemaValidationMessages": []
+    }
+  }
+}

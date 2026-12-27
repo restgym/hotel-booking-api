@@ -1,0 +1,1556 @@
+swagger: "2.0"
+info:
+  title: hotel-booking-restAPI
+  description: A Spring Boot-based REST API for managing hotel room reservations and user accounts.
+  license:
+    name: MIT
+    url: https://opensource.org/license/mit/
+  version: v0.0.1
+host: localhost:8080
+schemes:
+  - http
+paths:
+  /api/user/update/personal:
+    put:
+      tags:
+        - User
+      operationId: updatePersonalData
+      consumes:
+        - application/json
+      produces:
+        - text/plain
+        - application/json
+        - application/problem+json
+      parameters:
+        - in: body
+          name: body
+          required: true
+          schema:
+            $ref: '#/definitions/UserRequest'
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/RestError'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/RestError'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/RestError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/RestError'
+  /api/user/update/password:
+    put:
+      tags:
+        - User
+      operationId: updatePassword
+      consumes:
+        - application/json
+      produces:
+        - text/plain
+        - application/json
+        - application/problem+json
+      parameters:
+        - in: body
+          name: body
+          required: true
+          schema:
+            $ref: '#/definitions/UpdatePasswordRequest'
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/RestError'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/RestError'
+  /api/rooms/update:
+    put:
+      tags:
+        - Room
+      operationId: updateRoom
+      consumes:
+        - application/json
+      produces:
+        - text/plain
+        - application/json
+        - application/problem+json
+      parameters:
+        - in: body
+          name: body
+          required: true
+          schema:
+            $ref: '#/definitions/RoomDTO'
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/RestError'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/RestError'
+  /api/reservation/update:
+    put:
+      tags:
+        - Reservation
+      operationId: updateReservation
+      consumes:
+        - application/json
+      produces:
+        - text/plain
+        - application/json
+        - application/problem+json
+      parameters:
+        - in: body
+          name: body
+          required: true
+          schema:
+            $ref: '#/definitions/ReservationUpdateRequest'
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/RestError'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/RestError'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/RestError'
+  /api/guest/update/personal:
+    put:
+      tags:
+        - Guest
+      operationId: updatePersonalData_1
+      consumes:
+        - application/json
+      produces:
+        - text/plain
+        - application/json
+        - application/problem+json
+      parameters:
+        - in: body
+          name: body
+          required: true
+          schema:
+            $ref: '#/definitions/GuestRequest'
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/RestError'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/RestError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/RestError'
+  /api/user/create:
+    post:
+      tags:
+        - User
+      operationId: createUser
+      consumes:
+        - application/json
+      produces:
+        - application/json
+        - application/problem+json
+      parameters:
+        - in: body
+          name: body
+          required: true
+          schema:
+            $ref: '#/definitions/SignUp'
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/PersonDTO'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/RestError'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/RestError'
+  /api/rooms/create:
+    post:
+      tags:
+        - Room
+      operationId: createRoom
+      consumes:
+        - application/json
+      produces:
+        - application/json
+        - application/problem+json
+      parameters:
+        - in: body
+          name: body
+          required: true
+          schema:
+            $ref: '#/definitions/RoomRequest'
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/Room'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/RestError'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/RestError'
+  /api/reservation/createReservation:
+    post:
+      tags:
+        - Reservation
+      operationId: createReservation
+      consumes:
+        - application/json
+      produces:
+        - application/json
+        - application/problem+json
+      parameters:
+        - in: body
+          name: body
+          required: true
+          schema:
+            $ref: '#/definitions/ReservationRequest'
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/ReservationDTO'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/RestError'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/RestError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/RestError'
+  /api/hotel/confirmReservation/{reservationId}:
+    post:
+      tags:
+        - Hotel
+      operationId: confirm
+      produces:
+        - text/plain
+        - application/json
+        - application/problem+json
+      parameters:
+        - in: path
+          name: reservationId
+          required: true
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/RestError'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/RestError'
+  /api/hotel/checkout/{reservationId}:
+    post:
+      tags:
+        - Hotel
+      operationId: checkOut
+      produces:
+        - text/plain
+        - application/json
+        - application/problem+json
+      parameters:
+        - in: path
+          name: reservationId
+          required: true
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/RestError'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/RestError'
+  /api/hotel/checkin/{reservationId}:
+    post:
+      tags:
+        - Hotel
+      operationId: checkIn
+      produces:
+        - text/plain
+        - application/json
+        - application/problem+json
+      parameters:
+        - in: path
+          name: reservationId
+          required: true
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/RestError'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/RestError'
+  /api/guest/create:
+    post:
+      tags:
+        - Guest
+      operationId: createGuest
+      consumes:
+        - application/json
+      produces:
+        - application/json
+        - application/problem+json
+      parameters:
+        - in: body
+          name: body
+          required: true
+          schema:
+            $ref: '#/definitions/Guest'
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/PersonDTO'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/RestError'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/RestError'
+  /api/auth/signup:
+    post:
+      tags:
+        - Authentication
+      operationId: registerUser
+      consumes:
+        - application/json
+      produces:
+        - application/json
+        - application/problem+json
+      parameters:
+        - in: body
+          name: body
+          required: true
+          schema:
+            $ref: '#/definitions/SignUp'
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/PersonDTO'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/RestError'
+  /api/auth/signin:
+    post:
+      tags:
+        - Authentication
+      operationId: login
+      consumes:
+        - application/json
+      produces:
+        - application/json
+        - application/problem+json
+      parameters:
+        - in: body
+          name: body
+          required: true
+          schema:
+            $ref: '#/definitions/SignIn'
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/AuthenticationResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/RestError'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/RestError'
+  /api/user:
+    get:
+      tags:
+        - User
+      operationId: getUser
+      produces:
+        - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/PersonDTO'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/RestError'
+  /api/user/search:
+    get:
+      tags:
+        - User
+      operationId: searchUsers
+      consumes:
+        - application/json
+      produces:
+        - application/json
+        - application/problem+json
+      parameters:
+        - in: body
+          name: body
+          required: true
+          schema:
+            $ref: '#/definitions/UserSearchRequest'
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: array
+            items:
+              $ref: '#/definitions/PersonDTO'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/RestError'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/RestError'
+  /api/user/find:
+    get:
+      tags:
+        - User
+      operationId: getUser_1
+      produces:
+        - application/json
+        - application/problem+json
+      parameters:
+        - in: query
+          name: id
+          type: integer
+          format: int64
+        - in: query
+          name: email
+          type: string
+        - in: query
+          name: username
+          type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/PersonDTO'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/RestError'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/RestError'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/RestError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/RestError'
+  /api/user/all:
+    get:
+      tags:
+        - User
+      operationId: getAll
+      produces:
+        - application/json
+        - application/problem+json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: array
+            items:
+              $ref: '#/definitions/PersonDTO'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/RestError'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/RestError'
+  /api/rooms/{id}:
+    get:
+      tags:
+        - Room
+      operationId: getRoomById
+      produces:
+        - application/json
+        - application/problem+json
+      parameters:
+        - in: path
+          name: id
+          required: true
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/RoomDTO'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/RestError'
+    delete:
+      tags:
+        - Room
+      operationId: deleteRoom
+      produces:
+        - text/plain
+        - application/json
+        - application/problem+json
+      parameters:
+        - in: path
+          name: id
+          required: true
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/RestError'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/RestError'
+  /api/rooms/room/{roomNumber}:
+    get:
+      tags:
+        - Room
+      operationId: getRoomByNumber
+      produces:
+        - application/json
+        - application/problem+json
+      parameters:
+        - in: path
+          name: roomNumber
+          required: true
+          type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/RoomDTO'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/RestError'
+  /api/rooms/occupied:
+    get:
+      tags:
+        - Room
+      operationId: getOccupied
+      produces:
+        - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: array
+            items:
+              $ref: '#/definitions/RoomDTO'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/RestError'
+  /api/rooms/available:
+    get:
+      tags:
+        - Room
+      operationId: getAvailableRooms
+      produces:
+        - application/json
+        - application/problem+json
+      parameters:
+        - in: query
+          name: startDate
+          required: true
+          type: string
+          format: date
+        - in: query
+          name: endDate
+          required: true
+          type: string
+          format: date
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: array
+            items:
+              $ref: '#/definitions/RoomDTO'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/RestError'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/RestError'
+  /api/rooms/availableNow:
+    get:
+      tags:
+        - Room
+      operationId: getAvailable
+      produces:
+        - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: array
+            items:
+              $ref: '#/definitions/RoomDTO'
+  /api/rooms/all:
+    get:
+      tags:
+        - Room
+      operationId: getAll_1
+      produces:
+        - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: array
+            items:
+              $ref: '#/definitions/RoomDTO'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/RestError'
+  /api/reservation/{id}:
+    get:
+      tags:
+        - Reservation
+      operationId: getReservationById
+      produces:
+        - application/json
+        - application/problem+json
+      parameters:
+        - in: path
+          name: id
+          required: true
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/ReservationDTO'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/RestError'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/RestError'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/RestError'
+  /api/reservation/my:
+    get:
+      tags:
+        - Reservation
+      operationId: getMyReservations
+      produces:
+        - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: array
+            items:
+              $ref: '#/definitions/ReservationDTO'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/RestError'
+  /api/reservation/guest/{id}:
+    get:
+      tags:
+        - Reservation
+      operationId: getReservationsByGuestId
+      produces:
+        - application/json
+        - application/problem+json
+      parameters:
+        - in: path
+          name: id
+          required: true
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: array
+            items:
+              $ref: '#/definitions/ReservationDTO'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/RestError'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/RestError'
+  /api/reservation/all:
+    get:
+      tags:
+        - Reservation
+      operationId: getAllReservations
+      produces:
+        - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: array
+            items:
+              $ref: '#/definitions/ReservationDTO'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/RestError'
+  /api/hotel/searchGuests:
+    get:
+      tags:
+        - Hotel
+      operationId: searchAll
+      consumes:
+        - application/json
+      produces:
+        - application/json
+        - application/problem+json
+      parameters:
+        - in: body
+          name: body
+          required: true
+          schema:
+            $ref: '#/definitions/PersonRequest'
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: array
+            items:
+              $ref: '#/definitions/PersonDTO'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/RestError'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/RestError'
+  /api/hotel/findGuest:
+    get:
+      tags:
+        - Hotel
+      operationId: getGuest
+      produces:
+        - application/json
+        - application/problem+json
+      parameters:
+        - in: query
+          name: id
+          type: integer
+          format: int64
+        - in: query
+          name: email
+          type: string
+        - in: query
+          name: username
+          type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/PersonDTO'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/RestError'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/RestError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/RestError'
+  /api/hotel/allGuests:
+    get:
+      tags:
+        - Hotel
+      operationId: getAll_2
+      produces:
+        - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: array
+            items:
+              $ref: '#/definitions/PersonDTO'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/RestError'
+  /api/guest/search:
+    get:
+      tags:
+        - Guest
+      operationId: searchUsers_1
+      consumes:
+        - application/json
+      produces:
+        - application/json
+        - application/problem+json
+      parameters:
+        - in: body
+          name: body
+          required: true
+          schema:
+            $ref: '#/definitions/GuestRequest'
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: array
+            items:
+              $ref: '#/definitions/PersonDTO'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/RestError'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/RestError'
+  /api/guest/find:
+    get:
+      tags:
+        - Guest
+      operationId: getUser_2
+      produces:
+        - application/json
+        - application/problem+json
+      parameters:
+        - in: query
+          name: id
+          type: integer
+          format: int64
+        - in: query
+          name: email
+          type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/PersonDTO'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/RestError'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/RestError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/RestError'
+  /api/guest/all:
+    get:
+      tags:
+        - Guest
+      operationId: getAll_3
+      produces:
+        - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: array
+            items:
+              $ref: '#/definitions/PersonDTO'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/RestError'
+  /api/user/{username}:
+    delete:
+      tags:
+        - User
+      operationId: deleteUser
+      produces:
+        - text/plain
+        - application/json
+        - application/problem+json
+      parameters:
+        - in: path
+          name: username
+          required: true
+          type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/RestError'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/RestError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/RestError'
+  /api/reservation/{reservationId}:
+    delete:
+      tags:
+        - Reservation
+      operationId: cancelReservation
+      produces:
+        - text/plain
+        - application/json
+        - application/problem+json
+      parameters:
+        - in: path
+          name: reservationId
+          required: true
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/RestError'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/RestError'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/RestError'
+definitions:
+  Address:
+    type: object
+    required:
+      - city
+      - country
+      - postalCode
+      - state
+      - streetAddress
+    properties:
+      streetAddress:
+        type: string
+        x-nullable: true
+      city:
+        type: string
+        x-nullable: true
+      postalCode:
+        type: string
+        x-nullable: true
+      state:
+        type: string
+        x-nullable: true
+      country:
+        type: string
+        x-nullable: true
+  UserRequest:
+    type: object
+    properties:
+      id:
+        type: integer
+        format: int64
+      email:
+        type: string
+      firstName:
+        type: string
+      lastName:
+        type: string
+      phone:
+        type: string
+        maxLength: 2147483647
+        minLength: 9
+      address:
+        $ref: '#/definitions/Address'
+      gender:
+        type: string
+        enum:
+          - MALE
+          - FEMALE
+          - OTHER
+      username:
+        type: string
+      password:
+        type: string
+  UpdatePasswordRequest:
+    type: object
+    required:
+      - currentPassword
+      - newPassword
+    properties:
+      newPassword:
+        type: string
+      currentPassword:
+        type: string
+  RoomDTO:
+    type: object
+    required:
+      - id
+    properties:
+      id:
+        type: integer
+        format: int64
+      number:
+        type: string
+        x-nullable: true
+      noOfPerson:
+        type: integer
+        format: int32
+        x-nullable: true
+      type:
+        type: string
+        enum:
+          - SINGLE
+          - DOUBLE
+          - TWIN
+          - TRIPLE
+          - SUITE
+          - CONNECTING
+          - ADJACENT
+          - ACCESSIBLE
+          - PRESIDENTIAL
+          - OTHER
+      price:
+        type: number
+        format: double
+  ReservationRequest:
+    type: object
+    required:
+      - guestId
+      - roomId
+      - startDate
+      - endDate
+      - noOfPerson
+      - payment
+    properties:
+      guestId:
+        type: integer
+        format: int64
+      roomId:
+        type: integer
+        format: int64
+      startDate:
+        type: string
+        format: date
+      endDate:
+        type: string
+        format: date
+      noOfPerson:
+        type: integer
+        format: int32
+      payment:
+        type: string
+        enum:
+          - CREDIT_CARD
+          - DEBIT_CARD
+          - CASH
+          - PAYPAL
+          - BANK_TRANSFER
+          - OTHER
+  GuestRequest:
+    type: object
+    properties:
+      id:
+        type: integer
+        format: int64
+      email:
+        type: string
+      firstName:
+        type: string
+      lastName:
+        type: string
+      phone:
+        type: string
+        maxLength: 2147483647
+        minLength: 9
+      address:
+        $ref: '#/definitions/Address'
+      gender:
+        type: string
+        enum:
+          - MALE
+          - FEMALE
+          - OTHER
+  SignUp:
+    type: object
+    required:
+      - email
+      - firstName
+      - lastName
+      - password
+      - username
+    properties:
+      firstName:
+        type: string
+        minLength: 1
+      lastName:
+        type: string
+        minLength: 1
+      username:
+        type: string
+        minLength: 1
+      email:
+        type: string
+        format: email
+        minLength: 1
+      password:
+        type: string
+        pattern: ^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#&()–{}:;',?/*~$^+=<>]).{8,}$
+      role:
+        type: string
+        enum:
+          - ROLE_ADMIN
+          - ROLE_HOTEL
+          - ROLE_CLIENT
+  PersonDTO:
+    type: object
+    properties:
+      id:
+        type: integer
+        format: int64
+      username:
+        type: string
+        x-nullable: true
+      email:
+        type: string
+        x-nullable: true
+      firstName:
+        type: string
+        x-nullable: true
+      lastName:
+        type: string
+        x-nullable: true
+      phone:
+        type: string
+        x-nullable: true
+      address:
+        allOf:
+          - $ref: '#/definitions/Address'
+  RoomRequest:
+    type: object
+    properties:
+      number:
+        type: string
+      noOfPerson:
+        type: integer
+        format: int32
+      type:
+        type: string
+        enum:
+          - SINGLE
+          - DOUBLE
+          - TWIN
+          - TRIPLE
+          - SUITE
+          - CONNECTING
+          - ADJACENT
+          - ACCESSIBLE
+          - PRESIDENTIAL
+          - OTHER
+      price:
+        type: number
+        format: double
+        minimum: 0
+  Person:
+    type: object
+    properties:
+      id:
+        type: integer
+        format: int64
+      firstName:
+        type: string
+      lastName:
+        type: string
+      phone:
+        type: string
+      email:
+        type: string
+      gender:
+        type: string
+        enum:
+          - MALE
+          - FEMALE
+          - OTHER
+      address:
+        $ref: '#/definitions/Address'
+      reservations:
+        type: array
+        items:
+          $ref: '#/definitions/Reservation'
+  Reservation:
+    type: object
+    properties:
+      id:
+        type: integer
+        format: int64
+      guest:
+        $ref: '#/definitions/Person'
+      room:
+        $ref: '#/definitions/Room'
+      startDate:
+        type: string
+        format: date
+      endDate:
+        type: string
+        format: date
+      noOfPerson:
+        type: integer
+        format: int32
+      status:
+        type: string
+        enum:
+          - PENDING
+          - CONFIRMED
+          - CHECKED_IN
+          - CHECKED_OUT
+          - CANCELED
+      payment:
+        type: string
+        enum:
+          - CREDIT_CARD
+          - DEBIT_CARD
+          - CASH
+          - PAYPAL
+          - BANK_TRANSFER
+          - OTHER
+  Room:
+    type: object
+    properties:
+      id:
+        type: integer
+        format: int64
+      number:
+        type: string
+        x-nullable: true
+      noOfPerson:
+        type: integer
+        format: int32
+        x-nullable: true
+      type:
+        type: string
+        enum:
+          - SINGLE
+          - DOUBLE
+          - TWIN
+          - TRIPLE
+          - SUITE
+          - CONNECTING
+          - ADJACENT
+          - ACCESSIBLE
+          - PRESIDENTIAL
+          - OTHER
+      price:
+        type: number
+        format: double
+      reservations:
+        type: array
+        items:
+          $ref: '#/definitions/Reservation'
+        x-nullable: true
+      occupied:
+        type: boolean
+  ReservationDTO:
+    type: object
+    properties:
+      id:
+        type: integer
+        format: int64
+      guest:
+        $ref: '#/definitions/PersonDTO'
+      room:
+        $ref: '#/definitions/RoomDTO'
+      startDate:
+        type: string
+        format: date
+      endDate:
+        type: string
+        format: date
+      noOfPerson:
+        type: integer
+        format: int32
+      status:
+        type: string
+        enum:
+          - PENDING
+          - CONFIRMED
+          - CHECKED_IN
+          - CHECKED_OUT
+          - CANCELED
+      payment:
+        type: string
+        enum:
+          - CREDIT_CARD
+          - DEBIT_CARD
+          - CASH
+          - PAYPAL
+          - BANK_TRANSFER
+          - OTHER
+  Guest:
+    type: object
+    properties:
+      id:
+        type: integer
+        format: int64
+      firstName:
+        type: string
+      lastName:
+        type: string
+      phone:
+        type: string
+      email:
+        type: string
+      gender:
+        type: string
+        enum:
+          - MALE
+          - FEMALE
+          - OTHER
+      address:
+        $ref: '#/definitions/Address'
+      reservations:
+        type: array
+        items:
+          $ref: '#/definitions/Reservation'
+  SignIn:
+    type: object
+    required:
+      - password
+      - username
+    properties:
+      username:
+        type: string
+        minLength: 1
+      password:
+        type: string
+        minLength: 1
+  AuthenticationResponse:
+    type: object
+    properties:
+      email:
+        type: string
+      token:
+        type: string
+  UserSearchRequest:
+    type: object
+    properties:
+      id:
+        type: integer
+        format: int64
+      email:
+        type: string
+      firstName:
+        type: string
+      lastName:
+        type: string
+      phone:
+        type: string
+        maxLength: 2147483647
+        minLength: 9
+      address:
+        $ref: '#/definitions/Address'
+      gender:
+        type: string
+        enum:
+          - MALE
+          - FEMALE
+          - OTHER
+      username:
+        type: string
+  PersonRequest:
+    type: object
+    properties:
+      id:
+        type: integer
+        format: int64
+      email:
+        type: string
+      firstName:
+        type: string
+      lastName:
+        type: string
+      phone:
+        type: string
+        maxLength: 2147483647
+        minLength: 9
+      address:
+        $ref: '#/definitions/Address'
+      gender:
+        type: string
+        enum:
+          - MALE
+          - FEMALE
+          - OTHER
+  RestError:
+    type: object
+    properties:
+      timestamp:
+        type: string
+      message:
+        type: string
+      details:
+        type: string
+  ProblemDetail:
+    type: object
+    properties:
+      type:
+        type: string
+      title:
+        type: string
+      status:
+        type: integer
+        format: int32
+      detail:
+        type: string
+      instance:
+        type: string
+  ReservationUpdateRequest:
+    type: object
+    required:
+      - id
+    properties:
+      id:
+        type: integer
+        format: int64
+      guestId:
+        type: integer
+        format: int64
+      roomId:
+        type: integer
+        format: int64
+      roomNumber:
+        type: string
+      startDate:
+        type: string
+        format: date
+      endDate:
+        type: string
+        format: date
+      noOfPerson:
+        type: integer
+        format: int32
+      payment:
+        type: string
+        enum:
+          - CREDIT_CARD
+          - DEBIT_CARD
+          - CASH
+          - PAYPAL
+          - BANK_TRANSFER
+          - OTHER
+securityDefinitions:
+  bearerAuth:
+    type: apiKey
+    name: Authorization
+    in: header
+security:
+  - bearerAuth: []
+externalDocs:
+  description: GitHub Repository
+  url: https://github.com/daniel-szulc/hotel-booking-restAPI
